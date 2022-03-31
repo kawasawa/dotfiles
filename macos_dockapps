@@ -1,0 +1,11 @@
+# ******************************************************************************
+# Dock に表示するアプリを定義する
+# ******************************************************************************
+
+/System/Applications/Utilities/Activity Monitor.app
+/System/Applications/Utilities/Console.app
+/Applications/Claude.app
+/Applications/Google Chrome.app
+/Applications/Safari.app
+/Applications/Visual Studio Code.app
+/Applications/Sourcetree.app
