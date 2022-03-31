@@ -1,0 +1,379 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "cleanupPeriodDays": 60,
+  "env": {
+    "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "0",
+    "CLAUDE_CODE_SUBAGENT_EFFORT": "high",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",
+    "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB": "1",
+    "DISABLE_ERROR_REPORTING": "1",
+    "DISABLE_FEEDBACK_COMMAND": "1",
+    "DISABLE_NON_ESSENTIAL_MODEL_CALLS": "1",
+    "DISABLE_TELEMETRY": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(mkdir *)",
+      "Bash(rmdir *)",
+      "Bash(touch *)",
+      "Bash(wait)",
+
+      "Bash(git add *)",
+      "Bash(git check-ignore *)",
+      "Bash(git commit *)",
+      "Bash(git fetch *)",
+      "Bash(git ls-tree *)",
+      "Bash(git mv *)",
+      "Bash(git pull *)",
+      "Bash(git restore *)",
+      "Bash(git switch *)",
+      "Bash(git --no-pager diff *)",
+      "Bash(git --no-pager log *)",
+      "Bash(git --no-pager show *)",
+
+      "Bash(gh label list *)",
+      "Bash(gh issue list *)",
+      "Bash(gh issue view *)",
+      "Bash(gh issue status *)",
+      "Bash(gh repo list *)",
+      "Bash(gh repo view *)",
+      "Bash(gh run list *)",
+      "Bash(gh run view *)",
+      "Bash(gh run watch *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr status *)",
+      "Bash(gh pr view *)",
+
+      "Bash(npm ci)",
+      "Bash(npm list *)",
+      "Bash(npm ls *)",
+      "Bash(npm test *)",
+      "Bash(npm view *)",
+
+      "Bash(npm run build *)",
+      "Bash(npm run format *)",
+      "Bash(npm run lint *)",
+      "Bash(npm run test *)",
+      "Bash(npm run typecheck *)",
+
+      "Bash(npx eslint *)",
+      "Bash(npx jest *)",
+      "Bash(npx playwright *)",
+      "Bash(npx prettier *)",
+      "Bash(npx tsc *)",
+      "Bash(npx vitest *)",
+
+      "Bash(docker compose logs *)",
+      "Bash(docker compose ps *)",
+      "Bash(docker compose restart *)",
+      "Bash(docker compose start *)",
+      "Bash(docker compose stop *)",
+
+      "Bash(swift build *)",
+      "Bash(xcodebuild build-for-testing *)",
+      "Bash(xcodebuild test *)",
+      "Bash(xcode-select -p)",
+      "Bash(xcrun simctl list *)",
+
+      "Bash(/bin/bash --version)",
+      "Bash(bash --version)",
+      "Bash(git --version)",
+      "Bash(git version)",
+      "Bash(gh --version)",
+      "Bash(gh version)",
+      "Bash(node -v)",
+      "Bash(node --version)",
+      "Bash(npm -v)",
+      "Bash(npm --version)",
+      "Bash(python3 -V)",
+      "Bash(python3 -VV)",
+      "Bash(python3 --version)",
+      "Bash(swift --version)",
+      "Bash(xcodebuild -version)",
+
+      "WebSearch",
+      "WebFetch(domain:code.claude.com)",
+      "WebFetch(domain:docs.claude.com)",
+      "WebFetch(domain:platform.claude.com)",
+      "WebFetch(domain:docs.anthropic.com)",
+      "WebFetch(domain:apps.apple.com)",
+      "WebFetch(domain:developer.apple.com)",
+      "WebFetch(domain:support.apple.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:*.github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:stackoverflow.com)",
+      "WebFetch(domain:pypi.org)",
+      "WebFetch(domain:*.npmjs.com)",
+      "WebFetch(domain:*.npmjs.org)",
+      "WebFetch(domain:nodejs.org)",
+      "WebFetch(domain:react.dev)",
+      "WebFetch(domain:reactnative.dev)",
+      "WebFetch(domain:nextjs.org)",
+      "WebFetch(domain:docs.expo.dev)",
+      "WebFetch(domain:godotengine.org)",
+      "WebFetch(domain:docs.godotengine.org)",
+      "WebFetch(domain:code.visualstudio.com)",
+      "WebFetch(domain:www.jetbrains.com)",
+      "WebFetch(domain:www.chezmoi.io)",
+
+      "mcp__plugin_playwright_playwright__*"
+    ],
+    "deny": [
+      "Bash(dangerouslyDisableSandbox:true)",
+      "PowerShell(dangerouslyDisableSandbox:true)",
+
+      "Bash(env)",
+      "Bash(printenv *)",
+      "Bash(security dump-keychain *)",
+      "Bash(security export *)",
+      "Bash(security find-generic-password *)",
+      "Bash(security find-internet-password *)",
+      "Bash(/usr/bin/security *)",
+
+      "Bash(dd *)",
+      "Bash(find * -delete*)",
+      "Bash(find * -exec*)",
+      "Bash(find * -fls*)",
+      "Bash(find * -fprint*)",
+      "Bash(find * -ok*)",
+      "Bash(mkfs*)",
+      "Bash(rg --hostname-bin*)",
+      "Bash(rg * --hostname-bin*)",
+      "Bash(rg --pre*)",
+      "Bash(rg * --pre*)",
+      "Bash(rm -rf /)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~)",
+      "Bash(rm -rf ~/*)",
+      "Bash(su *)",
+      "Bash(sudo *)",
+      "Bash(truncate *)",
+
+      "Bash(git credential*)",
+      "Bash(git push -f)",
+      "Bash(git push -f *)",
+      "Bash(git push --force)",
+      "Bash(git push --force *)",
+
+      "Bash(gh alias set *)",
+      "Bash(gh alias import *)",
+      "Bash(gh auth *)",
+      "Bash(gh ext *)",
+      "Bash(gh extension *)",
+      "Bash(gh extensions *)",
+      "Bash(gh gist create *)",
+      "Bash(gh gist edit *)",
+      "Bash(gh gist new *)",
+      "Bash(gh gpg-key *)",
+      "Bash(gh issue delete *)",
+      "Bash(gh pr close *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh release create *)",
+      "Bash(gh release edit *)",
+      "Bash(gh release new *)",
+      "Bash(gh release upload *)",
+      "Bash(gh repo archive *)",
+      "Bash(gh repo delete *)",
+      "Bash(gh repo deploy-key *)",
+      "Bash(gh repo edit *)",
+      "Bash(gh repo fork *)",
+      "Bash(gh run delete *)",
+      "Bash(gh secret set *)",
+      "Bash(gh ssh-key *)",
+
+      "Bash(npm publish *)",
+
+      "Bash(docker image push *)",
+      "Bash(docker manifest push *)",
+      "Bash(docker model push *)",
+      "Bash(docker pass *)",
+      "Bash(docker push *)",
+
+      "Bash(docker compose publish *)",
+      "Bash(docker compose push *)",
+
+      "Read(~/.envrc)",
+      "Read(~/.netrc)",
+      "Read(~/.npmrc)",
+      "Read(~/.pypirc)",
+
+      "Read(//**/.env)",
+      "Read(//**/.env.*)",
+      "Read(//**/.git-credentials)",
+      "Read(//**/.zsh_history)",
+      "Read(//**/id_ed25519*)",
+      "Read(//**/id_rsa*)",
+      "Read(//**/*.jks)",
+      "Read(//**/*.key)",
+      "Read(//**/*.keystore)",
+      "Read(//**/*.pem)",
+      "Read(//**/*.pfx)",
+      "Read(//**/*.ppk)",
+      "Read(//**/*.p8)",
+      "Read(//**/*.p12)",
+
+      "Read(//**/.aws/**)",
+      "Read(//**/.azure/**)",
+      "Read(//**/.config/gcloud/**)",
+      "Read(//**/.config/git/credentials)",
+      "Read(//**/.docker/config.json)",
+      "Read(//**/.gnupg/**)",
+      "Read(//**/.gradle/gradle.properties)",
+      "Read(//**/.kube/config)",
+      "Read(//**/.ssh/**)",
+
+      "mcp__plugin_playwright_playwright__browser_run_code_unsafe"
+    ],
+    "ask": [
+      "Bash(curl *)",
+      "Bash(wget *)",
+
+      "Bash(git clean *)",
+      "Bash(git push *)",
+
+      "Bash(gh api *-f *)",
+      "Bash(gh api *-F *)",
+      "Bash(gh api *-X*)",
+      "Bash(gh api *--field*)",
+      "Bash(gh api *--input*)",
+      "Bash(gh api *--method*)",
+      "Bash(gh api *--raw-field*)",
+      "Bash(gh label delete *)",
+      "Bash(gh issue close *)",
+      "Bash(gh issue comment *)",
+      "Bash(gh issue create *)",
+      "Bash(gh issue edit *)",
+      "Bash(gh issue transfer *)",
+      "Bash(gh pr comment *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr edit *)",
+      "Bash(gh pr revert *)",
+      "Bash(gh pr review *)",
+      "Bash(gh pr update-branch *)",
+      "Bash(gh repo create *)",
+      "Bash(gh repo rename *)",
+      "Bash(gh repo sync *)",
+      "Bash(gh run cancel *)",
+      "Bash(gh run rerun *)",
+
+      "Bash(npm add *)",
+      "Bash(npm i *)",
+      "Bash(npm install *)",
+
+      "Bash(docker compose -*)",
+      "Bash(docker compose create *)",
+      "Bash(docker compose down *)",
+      "Bash(docker compose run *)",
+      "Bash(docker compose up *)",
+
+      "Edit(.github/actions/**)",
+      "Edit(.github/workflows/**)",
+      "Edit(~/Library/LaunchAgents/**)",
+
+      "mcp__plugin_playwright_playwright__browser_drop",
+      "mcp__plugin_playwright_playwright__browser_evaluate",
+      "mcp__plugin_playwright_playwright__browser_file_upload",
+      "mcp__plugin_playwright_playwright__browser_navigate",
+      "mcp__plugin_playwright_playwright__browser_tabs"
+    ],
+    "defaultMode": "auto",
+    "disableBypassPermissionsMode": "disable"
+  },
+  "model": "claude-opus-5-5",
+  "disableClaudeAiConnectors": true,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/validate.sh"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/notify.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq '. + {\"notification_type\": \"stop\"}' | ~/.claude/notify.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
+  },
+  "enabledPlugins": {
+    "security-guidance@claude-plugins-official": true,
+    "playwright@anthropic-plugin-directory": true
+  },
+  "language": "japanese",
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "deniedDomains": ["uploads.github.com", "*.pkg.github.com"],
+      "allowLocalBinding": true
+    },
+    "filesystem": {
+      "allowRead": ["/private/etc/ssl/cert.pem"]
+    },
+    "enableWeakerNetworkIsolation": true,
+    "excludedCommands": [
+      "git push -u *",
+      "git push --set-upstream *",
+      "docker compose *"
+    ]
+  },
+  "spinnerTipsEnabled": false,
+  "promptCacheTtl": "1h",
+  "subagentPromptCacheTtl": "1h",
+  "modelSettings": {
+    "claude-fable-5-2": {
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh",
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "high",
+      "autoCompactWindow": "auto"
+    },
+    "claude-haiku-5-5": {
+      "effortLevel": "medium",
+      "autoCompactWindow": 100000
+    }
+  },
+  "awaySummaryEnabled": false,
+  "companyAnnouncements": ["📚️ https://code.claude.com/docs/ja/settings"],
+  "tui": "fullscreen",
+  "switchModelsOnFlag": false,
+  "autoContinueAtUsageLimit": true,
+  "showTurnDuration": true,
+  "remoteControlAtStartup": true
+}

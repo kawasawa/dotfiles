@@ -1,0 +1,28 @@
+{
+  // 拡張子の関連付け
+  "files.associations": {
+    ".chezmoiignore": "ignore",
+    "*.toml": "properties",
+    "*config": "properties",
+    "*rc": "properties",
+    "*vimrc": "viml",
+    "*dot_z*": "shellscript",
+    "*.sh.tmpl": "shellscript"
+  },
+
+  // フォーマッター
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false
+  },
+
+  // フォーマットタイミング
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
+  }
+}

@@ -1,0 +1,300 @@
+// *****************************************************************************
+// VSCode 設定ファイル
+// *****************************************************************************
+
+{
+  // ===========================================================================
+  // 基本設定
+  // ===========================================================================
+
+  // ---------------------------------------------------------------------------
+  // ファイル
+  // ---------------------------------------------------------------------------
+
+  "files.autoGuessEncoding": true, // 文字コードを自動識別
+  "files.readonlyFromPermissions": true, // 書き込めなければ ReadOnly で開く
+  "files.hotExit": "off", // 未保存ファイルの自動退避を無効化 (WHY: リネームとかすると事故る)
+
+  // 監視対象から除外
+  "files.watcherExclude": {
+    "**/__pycache__/**": true,
+    "**/.cache/**": true,
+    "**/.godot/**": true,
+    "**/.next/**": true,
+    "**/.venv/**": true,
+    "**/apm_modules/**": true,
+    "**/build/**": true,
+    "**/coverage/**": true,
+    "**/dist/**": true,
+    "**/node_modules/**": true,
+    "**/TestResults/**": true,
+    "**/vendor/**": true,
+  },
+
+  // ---------------------------------------------------------------------------
+  // テーマ
+  // ---------------------------------------------------------------------------
+
+  "window.autoDetectColorScheme": false, // OS のテーマに同期しない
+  "window.autoDetectHighContrast": false, // OS のハイコントラストに同期しない
+  "window.menuStyle": "custom", // VSCode スタイルのメニュー
+  "window.dialogStyle": "custom", // VSCode スタイルのダイアログ
+  "workbench.iconTheme": "material-icon-theme", // アイコンテーマ
+  "workbench.colorTheme": "Dracula Theme", // カラーテーマ
+  "workbench.colorCustomizations": {
+    "statusBar.background": "#80397B", // ステータスラインの色 → Visual Studio の紫色
+    "editor.lineHighlightBackground": "#2D2C57", // カレント行の色 → 暗めの青
+    "editor.wordHighlightBackground": "default", // カレント単語の色 → 見辛いので既定値に戻す
+
+    // [代替] indent-rainbow
+    "editorIndentGuide.background1": "#4FA0EC77",
+    "editorIndentGuide.background2": "#7FFF7F55",
+    "editorIndentGuide.background3": "#ffff4055",
+    "editorIndentGuide.background4": "#FF800066",
+    "editorIndentGuide.background5": "#FF00A066",
+    "editorIndentGuide.background6": "#DD7FFF66",
+    "editorIndentGuide.activeBackground1": "#FFF",
+    "editorIndentGuide.activeBackground2": "#FFF",
+    "editorIndentGuide.activeBackground3": "#FFF",
+    "editorIndentGuide.activeBackground4": "#FFF",
+    "editorIndentGuide.activeBackground5": "#FFF",
+    "editorIndentGuide.activeBackground6": "#FFF",
+  },
+
+  // ---------------------------------------------------------------------------
+  // ワークベンチ
+  // ---------------------------------------------------------------------------
+
+  // "window.density.layout": "compact", // スプリッターの余白を消す
+  "workbench.editor.closeEmptyGroups": false, // 空状態でもグリッドレイアウトを保持
+  "workbench.tips.enabled": false, // 空状態のエディタのヒントを消す
+  "workbench.editor.empty.hint": "hidden", // 新しいファイルのヒントを消す
+  "workbench.editor.untitled.labelFormat": "name", // 新しいファイルに自動タイトルを付けない
+  "workbench.startupEditor": "newUntitledFile", // 起動時に新しいファイルを用意
+  "workbench.editor.useModal": "off", // 設定画面をエディタ領域で開く
+  "workbench.settings.editor": "json", // 設定画面を JSON モードで開く
+  "workbench.layoutControl.type": "toggles", // レイアウトコントロールはトグルボタンだけ表示
+  "zenMode.restore": false, // 禅モードのまま復元しない
+  "problems.defaultViewMode": "table", // 問題をテーブル表示
+  // └── タブ
+  // "workbench.experimental.modernUIEditorTabStyle": "pill", // ピル型タブ
+  "window.density.editorTabHeight": "compact", // エディタタブをコンパクト化
+  "workbench.editor.tabSizing": "shrink", // タブの横幅を縮める
+  "workbench.editor.wrapTabs": true, // タブが収まりきらない場合は多段表示
+  "workbench.editor.pinnedTabsOnSeparateRow": true, // ピン留めされたタブは分離
+  "workbench.editor.openPositioning": "last", // 新しいタブは末尾に開く
+  "workbench.editor.revealIfOpen": true, // エディタは既存のグループに開く
+  "workbench.editor.highlightModifiedTabs": true, // 未保存のタブを上線で強調
+  // └── ブラウザ
+  "workbench.browser.showInTitleBar": true, // タイトルバーにブラウザボタンを表示
+  "workbench.browser.searchEngine": "google", // 検索エンジンを指定
+  // └── パフォーマンス
+  "workbench.reduceMotion": "on", // アニメーションを減らす
+  "workbench.reduceTransparency": "on", // 透明度を減らす
+  "workbench.shadows": false, // シャドウを消す
+  // └── 通信量
+  "update.mode": "manual", // VSCode を自動更新を無効化
+  "extensions.autoUpdate": "off", // 拡張機能の自動更新を無効化
+  "network.meteredConnection": "on", // 従量課金ネットワークとして扱う (バックグラウンド通信を延期)
+  // └── そのほか
+  "security.workspace.trust.untrustedFiles": "open", // 信頼済みワークスペースは検証しない
+  "workbench.enableExperiments": false, // 実験的な機能を利用しない
+  "workbench.welcomePage.walkthroughs.openOnInstall": false, // 拡張機能のチュートリアルを消す
+  "update.showReleaseNotes": false, // リリースノートを消す
+
+  // ---------------------------------------------------------------------------
+  // サイドバー
+  // ---------------------------------------------------------------------------
+
+  "workbench.secondarySideBar.defaultVisibility": "visible", // セカンダリサイドバーを既定表示
+  "workbench.activityBar.autoHide": true, // アイコンが単一の場合はバー自体を消す
+  "workbench.activityBar.location": "top", // アクティビティバーをアイコン化
+  "workbench.secondarySideBar.showLabels": false, // セカンダリサイドバーのタイトルをアイコン化
+  "workbench.panel.showLabels": false, // パネルエリアのタイトルをアイコン化
+  "workbench.tree.indent": 6, // ツリー内のインデントサイズを指定
+  "workbench.tree.renderIndentGuides": "always", // ツリー内でインデントガイドを表示
+  "workbench.tree.enableStickyScroll": true, // ツリー内でスティッキースクロール
+  // └── エクスプローラー
+  "explorer.openEditors.visible": 0, // "開いているエディター" の領域を消す
+  "explorer.compactFolders": false, // 空フォルダもツリー階層に表示
+  "explorer.autoReveal": "focusNoScroll", // エディタで選択中のファイルをツリー上で選択状態にする
+  "explorer.incrementalNaming": "smart", // ファイル複製時に連番で命名
+  "explorer.confirmPasteNative": false, // VSCode 外からのペースト時に確認しない
+  "explorer.confirmDragAndDrop": false, // DnD でファイル操作する際に確認しない
+  "explorer.confirmDelete": false, // ゴミ箱へ送る際に確認しない
+  // └── アウトライン
+  "outline.collapseItems": "alwaysCollapse", // アウトラインを折り畳む
+  "outline.showConstants": false, // 定数を除去
+  "outline.showVariables": false, // 変数を除去
+
+  // ---------------------------------------------------------------------------
+  // エディタ
+  // ---------------------------------------------------------------------------
+
+  "editor.fontFamily": "'Moralerspace Argon HWJPDOC', Monaco, Consolas",
+  "editor.fontSize": 13.5,
+  "editor.lineHeight": 1.4,
+  // └── 表示
+  "editor.links": false, // URL リンクを消す
+  "editor.renderWhitespace": "all", // 空白を可視化
+  "editor.renderFinalNewline": "dimmed", // 末尾の空行番号をグレー表示
+  "editor.occurrencesHighlight": "off", // カーソル位置の前後をハイライトさせない (WHY: テキストやコメント書くときに邪魔、しかも変なとこで区切られる)
+  "editor.renderLineHighlight": "all", // カレント行を行番号まで含めて強調
+  "editor.roundedSelection": false, // 選択範囲の角丸を消す
+  "editor.inlayHints.padding": false, // インレイヒントの余白を消す
+  "editor.showFoldingControls": "always", // 折り畳みインジケータ
+  "editor.wordWrapIndicator": true, // 折り返しインジケータ
+  "editor.wrappingIndent": "indent", // 折り返しインデント
+  "editor.stickyScroll.enabled": true, // スティッキースクロール
+  "editor.overviewRulerBorder": false, // エディタとスクロールバーの境界線を除去
+  "editor.matchBrackets": "near", // ブラケットペアを強調
+  "editor.guides.bracketPairs": "active", // [代替] Bracket Pair Colorizer
+  "editor.guides.bracketPairsHorizontal": "active", // // [代替] Bracket Pair Colorizer
+  // "accessibility.dimUnfocused.enabled": true, // フォーカスされていないエディタとターミナルをグレー表示 (NG: スクロールしただけで暴発する)
+  // └── 補完
+  "editor.tabCompletion": "onlySnippets", // 前方一致すれば TAB 補完
+  "editor.acceptSuggestionOnCommitCharacter": false, // コミット文字で確定させない
+  "editor.suggestSelection": "first", // 先頭を自動選択
+  "editor.snippetSuggestions": "top", // スニペットを優先
+  "editor.suggest.showWords": false, // テキストは候補から除外
+  "editor.suggest.preview": true, // サジェストのプレビュー表示
+  "editor.suggest.showStatusBar": true, // サジェストウィジェットにステータスバーを付ける
+  "editor.linkedEditing": true, // [代替] Auto Rename Tag
+  // └── 検索
+  "search.followSymlinks": false, // シンボリックリンクを辿らない
+  "search.collapseResults": "auto", // 検索結果が多いファイルは折りたたむ
+  "search.showLineNumbers": true, // 検索結果に行番号を表示
+  "search.searchEditor.defaultNumberOfContextLines": null, // 検索エディタの前後行表示を消す
+  "search.searchEditor.doubleClickBehaviour": "openLocationToSide", // 検索エディタから移動する場合は隣のタブで開く
+  "editor.gotoLocation.multipleDeclarations": "gotoAndPeek", // 複数候補がある場合も移動
+  "editor.gotoLocation.multipleDefinitions": "gotoAndPeek",
+  "editor.gotoLocation.multipleImplementations": "gotoAndPeek",
+  "editor.gotoLocation.multipleReferences": "gotoAndPeek",
+  "editor.gotoLocation.multipleTypeDefinitions": "gotoAndPeek",
+  // └── Diff
+  "diffEditor.hideUnchangedRegions.enabled": true, // 変更がない領域を非表示
+  "diffEditor.ignoreTrimWhitespace": false, // 先頭と末尾の空白の変更を考慮
+  "diffEditor.diffAlgorithm": "advanced-wasm", // 高度な差分検出アルゴリズム
+  "mergeEditor.diffAlgorithm": "advanced-wasm", // 高度な差分検出アルゴリズム
+  // └── パフォーマンス
+  // "editor.experimentalGpuAcceleration": "on", // エディタ内で GPU レンダリング (NG: 文字が潰れて見える箇所があった)
+  "editor.textMateWebAssembly": true, // シンタックスハイライトを WebAssembly で処理
+  "editor.minimap.enabled": false, // ドキュメントマップを無効化
+  // "editor.codeLens": false, // コードレンズを無効化 (NG: Version Lens が要求)
+  "editor.accessibilitySupport": "off", // スクリーンリーダーサポートを無効化
+  // └── そのほか
+  "editor.copyWithSyntaxHighlighting": false, // プレーンテキストでコピー
+  "editor.wordSegmenterLocales": ["ja"], // 日本語によるセグメンテーション
+  "editor.wordSeparators": "`~!@#$%^&*()=+[{]}\\|;:'\",.<>/?", // 区切り文字からハイフンを除外 (WHY: BEM 記法とかで邪魔)
+  "editor.mouseWheelZoom": false, // マウスホイールによるズームを無効化 (WHY: 慣性で暴発する)
+  "keyboard.dispatch": "keyCode", // 一部の外部キーボードでショートカットキーを正常に受け付けない問題を解消
+
+  // ---------------------------------------------------------------------------
+  // ターミナル
+  // ---------------------------------------------------------------------------
+
+  "terminal.integrated.fontSize": 13.5,
+  "terminal.integrated.cursorBlinking": true, // ターミナル内でキャレット点滅
+  "terminal.integrated.enableImages": true, // ターミナル内で画像表示
+  "terminal.integrated.enableVisualBell": true, // ターミナル内でビープ可視化
+  "terminal.integrated.tabs.hideCondition": "singleGroup", // 複数グループ時のみタブ表示
+  "terminal.integrated.tabs.showActions": "always", // タブの表示状態に依らず操作ボタンを常時表示
+  "terminal.integrated.rightClickBehavior": "default", // 通常のコンテキストメニューを表示
+  "terminal.integrated.enableMultiLinePasteWarning": "never", // 複数行ペースト時に確認しない
+  "terminal.integrated.confirmOnKill": "never", // 子プロセスの終了を確認しない (WHY: FindItFaster で邪魔)
+  "terminal.integrated.initialHint": false, // ヒントを消す
+  "application.shellEnvironmentResolutionTimeout": 20, // シェル起動のタイムアウト時間を延長 (WHE: OS 再起動時などは結構時間がかかる)
+
+  // ---------------------------------------------------------------------------
+  // デバッグ
+  // ---------------------------------------------------------------------------
+
+  "debug.internalConsoleOptions": "openOnSessionStart", // デバッグ開始時にデバッグコンソールを表示
+  "debug.showInStatusBar": "always", // デバッグ状況をステータスバーに表示
+  "debug.toolBarLocation": "docked", // デバッグツールバーをドッキング
+  "debug.inlineValues": "auto", // 変数値をインラインビューで表示
+
+  // ---------------------------------------------------------------------------
+  // バージョン管理
+  // ---------------------------------------------------------------------------
+
+  // Git
+  "git.confirmSync": true, // 同期前に確認
+  "git.pruneOnFetch": true, // fetch 時に削除ブランチを反映
+  "git.enableStatusBarSync": false, // Git Sync ボタンを消す
+  "git.timeline.showUncommitted": true, // タイムライン領域に未コミットの変更を表示
+  "git.alwaysShowStagedChangesResourceGroup": true, // ステージ済み領域を常時表示
+  "git.suggestSmartCommit": false, // スマートコミットの推奨通知を消す
+  "git.ignoreMissingGitWarning": true, // Git 未検出の警告を消す
+  "git.ignoreLegacyWarning": true, // Git 旧バージョンの警告を消す
+  "git.openRepositoryInParentFolders": "never", // 親フォルダの Git リポジトリは無視
+
+  // Git Blame
+  "git.blame.editorDecoration.enabled": true, // Blame をエディタに表示
+  "git.blame.statusBarItem.enabled": false, // Blame をステータスバーから消す
+  "git.blame.editorDecoration.template": "${subject} (${authorDate})", // Blame の書式を指定
+
+  // ---------------------------------------------------------------------------
+  // AI
+  // ---------------------------------------------------------------------------
+
+  "chat.disableAIFeatures": true, // GitHub Copilot を無効化
+
+  // ===========================================================================
+  // 拡張機能
+  // ===========================================================================
+
+  "extensions.ignoreRecommendations": true, // 推奨される拡張機能の通知を消す
+
+  // code-eol
+  "code-eol.color": "#777777", // 可視化された改行コードをグレー表示
+
+  // Error Lens
+  "errorLens.messageTemplate": "$message ($source)", // エラーの書式を指定
+  "errorLens.gutterIconsEnabled": true, // ガターにアイコンを表示
+  "errorLens.gutterIconSet": "defaultOutline", // アイコンをアウトラインで表示
+
+  // Docker
+  "docker.extension.dockerEngineAvailabilityPrompt": false, // Docker Engine の存在チェックを消す
+
+  // Markdown
+  "markdown.validate.enabled": true, // リンク検証を実施
+  // "markdown.occurrencesHighlight.enabled": true, // 見出しリンクを強調 (NG: editor.occurrencesHighlight が有効でないと効かない)
+  "markdown.updateLinksOnFileMove.enabled": "always", // ファイル移動時にリンクパスを自動追従
+
+  // TypeScript
+  "html.format.templating": true, // テンプレート言語のタグを尊重
+  "html.autoClosingTags": true, // [代替] Auto Close Tag
+  "js/ts.autoClosingTags.enabled": true, // [代替] Auto Close Tag
+  "js/ts.suggest.completeFunctionCalls": true, // メソッドに括弧を付けて補完
+  "js/ts.inlayHints.parameterNames.enabled": "all", // 仮引数名をヒント
+  "js/ts.updateImportsOnFileMove.enabled": "always", // ファイル移動時にインポートパスを自動追従
+  "jest.runMode": "on-demand", // Jest の実行は手動で
+
+  // Python
+  "python.createEnvironment.trigger": "off", // 仮想環境を自動検出しない
+  "python.terminal.activateEnvironment": false, // 仮想環境を自動起動しない
+  "python.analysis.inlayHints.callArgumentNames": "partial", // 仮引数名をヒント
+  "python.testing.pytestEnabled": true, // pytest を検知
+
+  // ===========================================================================
+  // トラッキング拒否
+  // ===========================================================================
+
+  "telemetry.feedback.enabled": false,
+  "telemetry.telemetryLevel": "off",
+  "dotnetAcquisitionExtension.enableTelemetry": false,
+  "intelephense.telemetry.enabled": false,
+  "docker.lsp.telemetry": "off",
+  "postman.telemetry.enabled": false,
+  "rest-client.enableTelemetry": false,
+  "code-runner.enableAppInsights": false,
+  "redhat.telemetry.enabled": false,
+  "aws.telemetry": false,
+
+  // ===========================================================================
+  // ▼▼▼ 以降 環境固有の設定 ▼▼▼
+  // ===========================================================================
+
+  "▼▼▼ 以降 環境固有の設定 ▼▼▼": "",
+}

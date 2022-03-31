@@ -1,0 +1,32 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  claude_desktop_config.json は Claude Desktop が直接管理する状態ファイルのため、
+  全体は保管せず指定のキーだけ値を上書きする。
+*/ -}}
+
+{{- /*
+  ベースとなる既存設定を取得。
+  併せて、適用前の変更確認用に退避しておく。
+*/ -}}
+{{- $cfg := dict -}}
+{{- if .chezmoi.stdin -}}{{- $cfg = fromJson .chezmoi.stdin -}}{{- end -}}
+{{- $before := toJson $cfg -}}
+
+{{- /*
+  Blender の MCP サーバを登録 (他の MCP サーバの登録は維持)。
+  拡張機能版は Python 3.15 で起動し、依存する cffi 2.0.0 に対応する wheel がないためソースビルドになる。
+  xcodes で旧版の Xcode を選択していると、新しい Command Line Tools の SDK を読めずリンクに失敗する。
+  そのため、wheel が提供されている Python 3.13 を指定して直接起動する。
+*/ -}}
+{{- $uvx := printf "%s/.local/share/mise/installs/uv/latest/uv-aarch64-apple-darwin/uvx" .chezmoi.homeDir -}}
+{{- $cfg = $cfg | setValueAtPath "mcpServers.blender" (dict "command" $uvx "args" (list "mcp-for-blender")) -}}
+
+{{- /*
+  Claude Desktop は独自の書式で書き込むため、toPrettyJson で整列させた結果と必ず差分が生じる。
+  そのため、既存設定から変更がある場合のみ適用させる。
+*/ -}}
+{{- if eq (toJson $cfg) $before -}}
+{{- .chezmoi.stdin -}}
+{{- else -}}
+{{- $cfg | toPrettyJson -}}
+{{- end -}}

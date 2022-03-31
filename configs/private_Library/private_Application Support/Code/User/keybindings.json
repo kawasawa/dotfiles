@@ -1,0 +1,237 @@
+// *****************************************************************************
+// VSCode キーバインド (macOS用)
+// -----------------------------------------------------------------------------
+// 事前準備:
+// - システム設定 > キーボード > キーボードショートカット... > キーボード
+//   - 次のウィンドウを操作対象にする [⌘ @] → チェックを外す
+// -----------------------------------------------------------------------------
+// 凡例
+// 　⇧: shift
+// 　⌥: option
+// 　⌘: command
+// 　^: control
+// 　↵: enter
+// 　⌫: delete
+// *****************************************************************************
+
+[
+  // ===========================================================================
+  // Windows の操作感に寄せる
+  // ===========================================================================
+
+  // やり直し: ⌘ Y
+  {
+    "key": "cmd+y",
+    "command": "redo",
+  },
+
+  // 行へ移動: ⌘ G
+  {
+    "key": "cmd+g",
+    "command": "workbench.action.gotoLine",
+  },
+
+  // ターミナルの表示: ⌘ @
+  {
+    "key": "cmd+[BracketLeft]",
+    "command": "workbench.action.terminal.toggleTerminal",
+    "when": "terminal.active",
+  },
+
+  // インテリセンス: ⌘ [Space]
+  {
+    "key": "cmd+space",
+    "command": "editor.action.triggerSuggest",
+    "when": "editorHasCompletionItemProvider && textInputFocus && !editorReadonly",
+  },
+
+  // 前に戻る: ^ ←
+  // 次に進む: ^ →
+  {
+    "key": "ctrl+left",
+    "command": "workbench.action.navigateBack",
+  },
+  {
+    "key": "ctrl+right",
+    "command": "workbench.action.navigateForward",
+  },
+
+  // ===========================================================================
+  // 一般的なエディタや IDE の操作感に寄せる
+  // ===========================================================================
+
+  // EditorZoomIn:    ⌘ +
+  // EditorZoomOut:   ⌘ -
+  // EditorZoomReset: ⌘ 0
+  {
+    "key": "cmd+[Semicolon]",
+    "command": "editor.action.fontZoomIn",
+  },
+  {
+    "key": "cmd+[Minus]",
+    "command": "editor.action.fontZoomOut",
+  },
+  {
+    "key": "cmd+0",
+    "command": "editor.action.fontZoomReset",
+  },
+
+  // WindowZoomIn:    ⌘ ⇧ +
+  // WindowZoomOut:   ⌘ ⇧ -
+  // WindowZoomReset: ⌘ ⇧ 0
+  {
+    "key": "shift+cmd+[Semicolon]",
+    "command": "workbench.action.zoomIn",
+  },
+  {
+    "key": "shift+cmd+[Minus]",
+    "command": "workbench.action.zoomOut",
+  },
+  {
+    "key": "shift+cmd+0",
+    "command": "workbench.action.zoomReset",
+  },
+
+  // PageUp:   ⌥ ↑
+  // PageDown: ⌥ ↓
+  {
+    "key": "alt+up",
+    "command": "cursorPageUp",
+    "when": "editorTextFocus && !editorReadonly",
+  },
+  {
+    "key": "alt+down",
+    "command": "cursorPageDown",
+    "when": "editorTextFocus && !editorReadonly",
+  },
+
+  // Diff: ⌘ D
+  {
+    "key": "cmd+d",
+    "command": "workbench.files.action.compareFileWith",
+  },
+
+  // ファイル検索: ⇧ ⇧
+  //   JetBrains のショートカットを模倣
+  {
+    "key": "shift shift",
+    "command": "search.action.openEditor",
+    "when": "!inSearchEditor",
+  },
+
+  // FindReference: ⇧ F12
+  // GoToReference: ⇧ ⌥ F12
+  //   Visual Studio のショートカットを模倣
+  {
+    "key": "shift+f12",
+    "command": "references-view.findReferences",
+    "when": "editorHasReferenceProvider",
+  },
+  {
+    "key": "shift+alt+f12",
+    "command": "-references-view.findReferences",
+    "when": "editorHasReferenceProvider",
+  },
+  {
+    "key": "shift+alt+f12",
+    "command": "editor.action.goToReferences",
+    "when": "editorHasReferenceProvider && editorTextFocus && !inReferenceSearchEditor && !isInEmbeddedEditor",
+  },
+  {
+    "key": "shift+f12",
+    "command": "-editor.action.goToReferences",
+    "when": "editorHasReferenceProvider && editorTextFocus && !inReferenceSearchEditor && !isInEmbeddedEditor",
+  },
+
+  // KeyMacro Recording Start/Finish: ⌘ ⇧ M
+  // KeyMacro Playback:               ⌘ ⇧ L
+  //   サクラエディタのショートカットを模倣
+  {
+    "key": "shift+cmd+m",
+    "command": "kb-macro.startRecording",
+    "when": "!kb-macro.recording && config.keyboardMacro.recordingShortcuts == 'Option1'",
+  },
+  {
+    "key": "shift+cmd+m",
+    "command": "kb-macro.finishRecording",
+    "when": "kb-macro.recording && config.keyboardMacro.recordingShortcuts == 'Option1'",
+  },
+  {
+    "key": "shift+cmd+l",
+    "command": "kb-macro.playback",
+    "when": "!kb-macro.recording && config.keyboardMacro.recordingShortcuts == 'Option1'",
+  },
+  {
+    "key": "shift+cmd+l",
+    "command": "kb-macro.cancelRecording",
+    "when": "kb-macro.recording && config.keyboardMacro.recordingShortcuts == 'Option1'",
+  },
+
+  // ===========================================================================
+  // 操作方法をカスタマイズ
+  // ===========================================================================
+
+  // ESC クローズ
+  {
+    "key": "escape",
+    "command": "workbench.action.closeActiveEditor",
+    "when": "inSearchEditor || isInDiffEditor",
+  },
+
+  // タブクローズ: ⌘ W
+  //   フォーカスがターミナルにあればターミナルを、それ以外はエディターを閉じる
+  {
+    "key": "cmd+w",
+    "command": "-workbench.action.closeActiveEditor",
+  },
+  {
+    "key": "cmd+w",
+    "command": "workbench.action.terminal.kill",
+    "when": "terminalFocus",
+  },
+  {
+    "key": "cmd+w",
+    "command": "workbench.action.closeActiveEditor",
+    "when": "!terminalFocus",
+  },
+
+  // Git 表示: ⌘ ⇧ G
+  {
+    "key": "shift+cmd+g",
+    "command": "workbench.view.scm",
+    "when": "workbench.scm.active",
+  },
+
+  // Docker 表示: ⌘ ⇧ D
+  {
+    "key": "shift+cmd+d",
+    "command": "workbench.view.extension.containersView",
+  },
+
+  // 最近開いた項目: ⌘ ⌥ P
+  {
+    "key": "alt+cmd+p",
+    "command": "workbench.action.openRecent",
+  },
+
+  // 禅モード: ⌥ ⌥
+  {
+    "key": "alt alt",
+    "command": "workbench.action.toggleZenMode",
+    "when": "!isAuxiliaryWindowFocusedContext",
+  },
+
+  // ターミナル内で改行: ⇧ ↵ OR ^ ↵
+  {
+    "key": "shift+enter",
+    "command": "workbench.action.terminal.sendSequence",
+    "when": "terminalFocus",
+    "args": { "text": "\\\r\n" },
+  },
+  {
+    "key": "ctrl+enter",
+    "command": "workbench.action.terminal.sendSequence",
+    "when": "terminalFocus",
+    "args": { "text": "\\\r\n" },
+  },
+]
