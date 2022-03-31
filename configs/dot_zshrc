@@ -1,0 +1,251 @@
+# ******************************************************************************
+# zsh (インタラクティブシェル) 設定ファイル
+# ******************************************************************************
+
+
+# ------------------------------------------------------------------------------
+# 外部ツール
+# ------------------------------------------------------------------------------
+
+# mise
+eval "$(mise activate zsh)"  # shims は不要 (GUI アプリ向けに必要なら ~/.zprofile に)
+
+
+# ------------------------------------------------------------------------------
+# プラグイン
+#   更新は `zinit update` で可能
+#   - 引数なし または --all: zinit 自体も含め全てのパッケージを更新
+#   - 引数あり: 引数で指定されたパッケージのみを更新
+# ------------------------------------------------------------------------------
+
+ZINIT_HOME=${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git
+[[ -d $ZINIT_HOME ]] || git clone https://github.com/zdharma-continuum/zinit.git $ZINIT_HOME
+
+if [[ -f $ZINIT_HOME/zinit.zsh ]]; then
+  # Zinit を初期化
+  source $ZINIT_HOME/zinit.zsh
+
+  # pure テーマを適用
+  zinit ice compile'(pure|async).zsh' pick'async.zsh' src'pure.zsh'
+  zinit light sindresorhus/pure
+
+  # Tab キー押下でコマンドのオプションを一覧表示
+  zinit light zsh-users/zsh-completions
+
+  # fzf を GitHub Releases から取得して PATH に追加
+  zinit ice from'gh-r' as'program'
+  zinit light junegunn/fzf
+  source <(fzf --zsh)
+  export FZF_DEFAULT_OPTS='--reverse --info=inline --color=fg:#f8f8f2,bg:#282a36,hl:#bd93f9 --color=fg+:#f8f8f2,bg+:#44475a,hl+:#bd93f9 --color=info:#ffb86c,prompt:#50fa7b,pointer:#ff79c6 --color=marker:#ff79c6,spinner:#ffb86c,header:#6272a4'
+
+  # 以下はプロンプト表示後に遅延読み込み (wait: Turbo モード, lucid: 読み込み時のメッセージを抑制, atload: 遅延読み込み後の明示的な開始)
+  #   - 合致する入力履歴をサジェスト表示
+  #   - コマンドにシンタックスハイライトを適用 (ウィジェットを包むため最後に読み込む)
+  zinit wait lucid for \
+    atload'!_zsh_autosuggest_start' zsh-users/zsh-autosuggestions \
+    zsh-users/zsh-syntax-highlighting
+fi
+
+
+# ------------------------------------------------------------------------------
+# オプション
+# ------------------------------------------------------------------------------
+
+setopt no_beep               # ビープ音を無効化
+setopt interactive_comments  # コメント識別を有効化
+setopt correct               # スペル訂正 (nyae) を有効化
+setopt numeric_glob_sort     # glob 展開の結果を自然順ソート
+setopt magic_equal_subst     # `key=~/path` 形式の "~" 等を展開、"=" 以降の補完
+
+
+# ------------------------------------------------------------------------------
+# 履歴
+# ------------------------------------------------------------------------------
+
+HISTFILE=~/.zsh_history           # 履歴を保存するファイル
+HISTSIZE=10000                    # メモリに展開される履歴数
+SAVEHIST=100000                   # 履歴ファイルに保存される履歴数
+HISTORY_IGNORE='(cd|pwd|l[sal])'  # 履歴ファイルに保存しないコマンド
+setopt share_history              # プロセス間で履歴を常時共有 (履歴ファイルへの即時追記も兼務: `inc_append_history` を内包)
+setopt hist_ignore_all_dups       # 重複する履歴は新しいものだけ保持 (`hist_ignore_dups` を内包)
+setopt hist_expire_dups_first     # HISTSIZE 到達時に重複するコマンドを優先して削除
+setopt hist_reduce_blanks         # 記録するコマンド内の余計な空白を除去
+setopt hist_no_store              # history コマンドは記録しない
+setopt hist_ignore_space          # 空白で始まるコマンドは記録しない
+
+
+# ------------------------------------------------------------------------------
+# 移動
+# ------------------------------------------------------------------------------
+
+# 現在のシェル内の移動履歴
+setopt auto_pushd         # cd で移動元をディレクトリスタックに積む
+setopt pushd_ignore_dups  # ディレクトリスタック内の重複を除去
+
+# シェル間で共有する移動履歴 (~/.chpwd-recent-dirs)
+autoload -Uz add-zsh-hook chpwd_recent_dirs cdr
+add-zsh-hook chpwd chpwd_recent_dirs
+
+# fzf で enhancd の操作感を再現
+function cd() {
+  local dir
+
+  # 非対話シェルの場合は、ビルトインの cd へ
+  if [[ ! -o interactive || $ZSH_EVAL_CONTEXT != toplevel:shfunc ]]; then
+    builtin cd "$@"
+
+  # cd (引数なし): ホームと上記の移動履歴から選択
+  elif (( $# == 0 )); then
+    local -a reply
+    cdr -r  # 移動履歴を reply に格納
+    local -aU dirs=($HOME $reply)
+    dir=$(print -rl -- $dirs | fzf --scheme=path) && builtin cd -- "$dir"  # キャンセル時は移動しない
+
+  # cd . : 配下のディレクトリから選択 (`<ESC> C` と同等)
+  elif [[ $# -eq 1 && $1 == . ]]; then
+    dir=$(fzf --scheme=path --walker=dir,follow,hidden) && builtin cd -- "$dir"
+
+  # いずれにも該当しない場合は、ビルトインの cd へ
+  else
+    builtin cd "$@"
+  fi
+}
+
+
+# ------------------------------------------------------------------------------
+# キーバインド
+# ------------------------------------------------------------------------------
+
+# Zsh の既定キーマップは Emacs だが、VISUAL/EDITOR に "vi" が含まれる場合 vi に変更される (つまり vim/nvim でも発生)
+# エディタ設定に依らずキーマップを固定するため Emacs を明示的に指定する
+bindkey -e
+
+# Bash の操作感に寄せる
+#   ^ X + ^ E: 入力中のコマンドをエディタで編集
+#   ^ U:       カーソル位置から行頭までを削除
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^X^E' edit-command-line
+bindkey '^U' backward-kill-line
+
+# 入力中のテキストでコマンド履歴を検索
+#   ↑: 入力内容と先頭一致する一つ前のコマンド履歴
+#   ↓: 入力内容と先頭一致する一つ次のコマンド履歴
+autoload -U up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+
+# そのほか、fzf により既定で下記が割り当てられる
+#   ^ R:     コマンド履歴検索
+#   ^ T:     ファイル検索
+#   <ESC> C: ディレクトリ移動
+#   **<Tab>: ファジー補完
+
+
+# ------------------------------------------------------------------------------
+# 補完
+# ------------------------------------------------------------------------------
+
+# compinit は Zsh の補完システムの初期化処理である (.zcompdump を生成する)
+#   WARN: プラグインが fpath に補完定義を追加した後に実行すること
+autoload -Uz compinit && compinit
+
+# bashcompinit は Bash 形式の補完を有効化する (AWS CLI 等の補完は Bash 形式での提供が多い)
+autoload -U bashcompinit && bashcompinit
+
+setopt complete_in_word                              # 入力途中でも補完候補を表示
+setopt list_packed                                   # 補完候補の余白を縮小
+setopt nolistbeep                                    # 補完候補表示時のビープ音を無効化
+zstyle ':completion:*:default' menu select=1         # 補完候補のカーソル選択
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'  # 補完候補に大文字の要素を追加
+zstyle ':completion:*' list-colors $LS_COLORS        # ファイル候補のカラー表示
+
+# AWS CLI
+complete -C aws_completer aws
+
+
+# ------------------------------------------------------------------------------
+# プロンプト
+# ------------------------------------------------------------------------------
+
+setopt prompt_subst  # プロンプト内の変数を展開
+
+# AWS CLI のカレントプロファイル情報
+function _aws-cli-info() {
+  # プロファイルの優先順位: AWS_PROFILE → AWS_DEFAULT_PROFILE → default
+  local profile="${AWS_PROFILE:-$AWS_DEFAULT_PROFILE}"
+
+  # 認証情報の優先順位: AWS_ACCESS_KEY_ID → プロファイル内の認証情報
+  if [[ -n "$AWS_ACCESS_KEY_ID" ]]; then
+    _AWS_CLI_INFO="aws:env${profile:+ ($profile)}"
+  else
+    _AWS_CLI_INFO="aws:${profile:-default}"
+  fi
+}
+
+# フックを登録
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _aws-cli-info  # 描画のたびにサブシェルを起動しないように事前確定
+
+# プロンプト変数に設定
+#   WARN: テーマプラグインを適用する場合、読み込み時にプロンプトがクリアされるため、それより後に設定すること
+RPROMPT='%F{242}${_AWS_CLI_INFO}%f'
+
+
+# ------------------------------------------------------------------------------
+# エイリアス
+# ------------------------------------------------------------------------------
+
+alias ..='cd ..'                             # 親階層へ移動
+alias ls='ls --color=auto'                   # ls カラー表示
+alias la='ls -a'                             #   -a:  隠しファイルを表示
+alias ll='ls -l'                             #   -l:  ファイルの詳細情報を表示
+alias lla='ls -la'                           #   -la: 全ファイルの詳細情報を表示
+alias grep='grep --color=auto'               # grep カラー表示
+alias reload='exec $SHELL -l'                # シェルを再起動 (-l: ログインシェルもリロード)
+alias bench='repeat 10 time zsh -i -c exit'  # シェルの起動時間を計測
+
+# 対話シェルでは、ファイル操作の実行前に確認を挟む
+#   エイリアスは非対話シェルにも引き継がれるため、関数で対話シェルか判定する
+function cp() { if [[ -o interactive ]]; then command cp -i "$@"; else command cp "$@"; fi }
+function mv() { if [[ -o interactive ]]; then command mv -i "$@"; else command mv "$@"; fi }
+function rm() { if [[ -o interactive ]]; then command rm -i "$@"; else command rm "$@"; fi }
+
+# キャッシュクリア
+#   途中のコマンドが失敗しても後続は継続する
+function clear-cache() {
+  # 確認が発生するものを先に実行
+  docker system prune        # system: 停止中のコンテナ/未使用のネットワーク/タグなしイメージ/未使用のビルドキャッシュ
+  mise prune                 # 設定ファイルで指定されていないバージョンをクリア
+
+  brew cleanup --prune=all   # 旧バージョンとダウンロードキャッシュをクリア --prune=all: 経過日数を問わない
+  npm cache clean --force    # --force: npm v5 以降で全削除に必要なオプション
+  npm cache npx rm --force   # npx のキャッシュは clean で削除されないため個別で実施
+  yarn cache clean
+  pip cache purge
+  uv cache clean
+  go clean -cache -modcache  # -cache: ビルドキャッシュ, -modcache: モジュールキャッシュ
+
+  # Xcode 関連
+  pod cache clean --all      # --all: 全 Pod を確認なしで削除
+  command rm -rf ~/Library/Caches/com.apple.dt.Xcode ~/Library/Developer/Xcode/DerivedData  # Xcode のキャッシュと DerivedData
+  xcrun simctl delete unavailable  # 現在の Xcode SDK が非対応のシミュレータ
+}
+
+# 楽曲ダウンロード
+function download-music() {
+  # --embed-metadata: ソースから楽曲ファイルのメタデータを付与
+  # --xattrs: 拡張属性 (Finder の詳細情報用) を付与
+  # --parse-metadata ":(?P<description>)": description/synopsis を除去
+  # -f "bestaudio[ext=m4a]": m4aコンテナ (AAC形式) の最高音質で抽出
+  # --no-playlist: URL 内でプレイリストが指定されていても無視
+  yt-dlp -o "~/Downloads/%(title)s.%(ext)s" \
+    --embed-metadata \
+    --xattrs \
+    --parse-metadata ":(?P<description>)" \
+    -f "bestaudio[ext=m4a]" \
+    --no-playlist \
+    "$1"
+}

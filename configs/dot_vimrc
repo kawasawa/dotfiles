@@ -1,0 +1,291 @@
+" ******************************************************************************
+" Vim 設定ファイル
+" ------------------------------------------------------------------------------
+" - Vim 標準やデファクトからの大きな乖離は避ける
+" - 情報可視化、視認性向上、操作感改善程度に留める
+" ******************************************************************************
+
+" ------------------------------------------------------------------------------
+" 前提
+" ------------------------------------------------------------------------------
+
+" 文字コード
+set encoding=utf-8
+scriptencoding utf-8
+
+" Vim 標準の推奨設定
+"   .vimrc が存在すると defaults.vim は自動では読み込まれない
+"   読み込みを抑止している変数を解除する
+"     see: `:help defaults.vim, `:e $VIMRUNTIME/defaults.vim`
+unlet! skip_defaults_vim
+source $VIMRUNTIME/defaults.vim
+
+
+" ------------------------------------------------------------------------------
+" プラグイン
+"   更新は `:PlugUpdate` で可能
+"   vim-plug 自体を更新する場合は `:PlugUpgrade`
+" ------------------------------------------------------------------------------
+
+" vim-plug のインストール
+"   see: https://github.com/junegunn/vim-plug/wiki/tips#automatic-installation
+let s:plug_path = expand('~/.vim/autoload/plug.vim')
+if !filereadable(s:plug_path)
+  call system('curl -fsSLo ' . shellescape(s:plug_path) . ' --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim')
+  " 取得に失敗した場合は不完全なファイルを残さない
+  if v:shell_error
+    call delete(s:plug_path)
+  endif
+endif
+
+" 取得できなかった場合はプラグインなしで起動する
+if filereadable(s:plug_path)
+  " プラグインのインストール
+  augroup InstallPlugins
+    " 未インストールのプラグインがある場合
+    autocmd!
+    autocmd VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)')) | PlugInstall --sync | source $MYVIMRC | endif
+  augroup END
+
+  " プラグインの追加
+  call plug#begin('~/.vim/plugged')
+  Plug 'dracula/vim', { 'as': 'dracula' }
+  call plug#end()
+endif
+
+
+" ------------------------------------------------------------------------------
+" 表示
+" ------------------------------------------------------------------------------
+
+" ---------- 配色 ----------
+" True Color 対応端末ではフルカラーで描画する
+if $COLORTERM ==# 'truecolor' || $COLORTERM ==# '24bit'
+  set termguicolors
+endif
+silent! colorscheme dracula
+
+" 一部のカラーをカスタマイズする
+"   see: http://fugal.net/vim/rgbtxt.html
+"   gui* の色は termguicolors 有効時のみ使われる
+if &termguicolors
+  highlight NonText     guifg=grey50          " 改行等の色
+  highlight SpecialKey  guifg=grey50          " タブ等の色
+  highlight ColorColumn guibg=DimGrey         " 目安線の色
+  highlight Visual      guibg=LightSlateGrey  " 選択範囲の色
+endif
+
+set cursorline                     " カーソル行をハイライト
+set cursorcolumn                   " カーソル列をハイライト
+set colorcolumn=80                 " 目安線を表示
+set hlsearch                       " 検索結果をハイライト
+
+" ---------- テキスト ----------
+set number                         " 行番号の表示
+set list                           " 不可視文字を可視化
+set listchars=tab:→\ ,trail:·,eol:↲,nbsp:%,extends:»,precedes:«
+set sidescrolloff=4                " [nowrap 時のみ] 左右スクロール時のオフセットを設定
+set sidescroll=1                   " [nowrap 時のみ] 左右スクロール時の移動量を設定
+
+" ---------- ステータスライン・メッセージ ----------
+set laststatus=2                   " ステータスバーを表示
+set statusline=%f\ %m\ %r%h%w%=Ln:%l\ Col:%c\ %{&fileencoding!=''?&fileencoding:&encoding}\ %{&fileformat}\ %{&filetype!=''?&filetype:'plain'}
+set showcmd                        " コマンドを可視化
+set visualbell                     " ビープ音を可視化
+
+
+" ------------------------------------------------------------------------------
+" 操作
+" ------------------------------------------------------------------------------
+
+" ---------- 移動 ----------
+set whichwrap=b,s,<,>,[,]          " 矢印キーで行頭行末をまたいだ移動を許可
+
+" ---------- 入力 ----------
+set showmatch                      " 閉じ括弧の入力時に対応する括弧へ一瞬カーソルを移動
+set autoindent                     " 改行時にインデント幅を継承
+
+" ---------- 選択 ----------
+set clipboard=unnamed,unnamedplus  " Vim と OS のクリップボードを連携 (unnamed: mac/Win, unnamedplus: Linux)
+set virtualedit+=block             " 矩形選択時に行末を超えたカーソル移動を許可
+
+" ---------- コマンドライン・キー入力 ----------
+set wildmode=list:longest          " コマンドラインで候補を一覧し共通部分まで補完 (bash 風の挙動)
+set ttimeoutlen=10                 " <Esc> 後にキーコードの続きを待つ時間を短縮
+
+
+" ------------------------------------------------------------------------------
+" ファイル
+" ------------------------------------------------------------------------------
+
+set nobackup                       " 保存時に永続バックアップを作成しない
+set noundofile                     " 変更履歴の永続バックアップを作成しない
+set noswapfile                     " 編集中の内容を保持するスワップファイルを作成しない
+set autoread                       " 未変更のファイルに対する Vim 外での更新を自動反映
+
+
+" ------------------------------------------------------------------------------
+" キーマップ
+" ------------------------------------------------------------------------------
+
+" ---------- 一般的な操作感 ----------
+" ctrl+Q: 終了
+nnoremap <C-q> :q<CR>
+vnoremap <C-q> <Esc>:q<CR>
+inoremap <C-q> <Esc>:q<CR>
+" ctrl+A: 全選択
+nnoremap <C-a> ggVG
+vnoremap <C-a> <Esc>ggVG
+inoremap <C-a> <Esc>ggVG
+" ctrl+L: 検索ハイライト消去 (Neovim 既定)
+nnoremap <C-l> <Cmd>nohlsearch<Bar>diffupdate<Bar>normal! <C-l><CR>
+
+" ---------- 表示行単位での移動 ----------
+" インサートモードでは <Cmd> で実行し、InsertLeave を発火させない
+nnoremap <Up>   gk
+nnoremap <Down> gj
+vnoremap <Up>   gk
+vnoremap <Down> gj
+inoremap <Up>   <Cmd>normal! gk<CR>
+inoremap <Down> <Cmd>normal! gj<CR>
+
+
+" ------------------------------------------------------------------------------
+" チートシート
+" ------------------------------------------------------------------------------
+
+" 汎用コンテンツのバッファ表示
+" @param bufname バッファ名
+" @param content 表示する文字列
+" @param ...     (可変長引数) オプション
+function! ShowBuffer(bufname, content, ...)
+  " オプション引数の取得
+  let l:options = a:0 > 0 ? a:1 : {}
+  let l:height = get(l:options, 'height', float2nr(&lines * 0.75))
+  let l:filetype = get(l:options, 'filetype', 'markdown')
+  let l:close_keys = get(l:options, 'close_keys', ['<ESC>'])
+
+  " バッファがすでに存在する場合は削除
+  let l:bufnr = bufnr(a:bufname)
+  if l:bufnr != -1
+    execute 'bwipeout! ' . l:bufnr
+  endif
+
+  " バッファを作成
+  execute 'silent' l:height 'new'
+  silent execute 'file' a:bufname
+
+  " バッファ用の設定
+  setlocal noswapfile      " スワップファイルを作成しない
+  setlocal nobuflisted     " バッファリストから除外
+  setlocal bufhidden=wipe  " バッファを閉じた際にメモリもクリア
+  setlocal buftype=nofile  " ファイルとの関連付けを無効化
+  execute 'setlocal filetype=' . l:filetype
+
+  " バッファに文字列を追加
+  setlocal modifiable
+  silent %delete _
+  call setline(1, a:content)
+  setlocal nomodifiable
+  setlocal readonly
+
+  " カーソルを先頭に移動
+  silent normal! gg
+
+  " このバッファ内でのみ指定のキーに閉じる処理を割り当てる
+  for key in l:close_keys
+    execute 'nnoremap <buffer> ' . key . ' :q<CR>'
+  endfor
+
+  " コマンドラインのメッセージをクリア
+  echo ""
+endfunction
+
+" チートシートの表示
+function! ShowCheatSheet()
+  let l:content =<< trim END
+    # ***************************** CheatSheet for Vim *****************************
+
+    `<Esc>` や `<Enter>` は特殊キー
+    `<C-r>` は Ctrl を押しながら r
+    `{...}` は任意の入力
+    `:` や `/` で始まるものは最後に `<Enter>` で実行
+
+    ## モード
+
+      [ノーマル] -- `i` / `a` / `o` ------> [挿入]          文字を入力する
+      [ノーマル] -- `v` / `V` / `<C-v>` --> [ビジュアル]    範囲を選んで操作する
+      [ノーマル] -- `:` ------------------> [コマンド]      `<Enter>` で実行する
+      [各モード] -- `<Esc>` --------------> [ノーマル]      困ったらまずこれ
+
+      `i` / `a`              カーソルの 前 / 後 から入力
+      `I` / `A`              行の 先頭 / 行末 から入力
+      `o` / `O`              下 / 上 に行を追加して入力
+      `v` / `V` / `<C-v>`    文字 / 行 / 矩形 単位で選択
+
+    ## 保存・終了
+
+      `:w`                   保存
+      `:q`                   閉じる
+      `:wq`                  保存して閉じる
+      `:q!`                  保存せずに閉じる
+
+    ## 移動
+
+      `h` / `l`              左 / 右
+      `j` / `k`              下 / 上
+      `w` / `b`              次 / 前 の単語の先頭
+      `e`                    単語の末尾
+      `0` / `^` / `$`        行の 先頭 / 最初の文字 / 末尾
+      `gg` / `G`             ファイルの 先頭 / 末尾
+      `{行番号}G`            指定した行 (例: `5G` または `:5`)
+      `{` / `}`              前 / 次 の空行
+      `%`                    対応する括弧
+      `<C-u>` / `<C-d>`      半ページ 上 / 下
+      `f{文字}`              行内の次の {文字} へ
+                               続けて `;` で次 / `,` で前
+
+    ## 編集
+
+      `x`                    1文字を削除
+      `r{文字}`              1文字を {文字} に置換
+      `dd`                   1行を切り取り
+      `yy`                   1行をコピー
+      `P` / `p`              カーソルの 前 / 後 にペースト (行単位では 上 / 下)
+      `u`                    元に戻す
+      `<C-r>`                やり直し
+      `.`                    直前の変更をリピート
+      `>>` / `<<`            インデントを増やす / 減らす
+
+    ## 検索・置換
+
+      `/{文字列}`            下へ検索
+                               続けて `n` で次 / `N` で前
+      `*`                    カーソル位置の単語を検索
+      `:%s/{前}/{後}/g`      全体を置換 (`/gc` なら1件ずつ確認)
+
+    ## 組み合わせ
+
+    `{回数(省略可)}{操作}{範囲}` の順に押す
+
+      {操作}  `d` 削除 / `y` コピー / `c` 削除して入力
+      {範囲}  移動キー / 範囲キー  `iw` `i"` `i(` など
+
+      `dw`                   削除 + 次の単語の先頭まで
+      `d$`                   削除 + 行末まで
+      `yiw`                  コピー + 単語
+      `ci"`                  削除して入力 + "..." の中
+      `dt)`                  削除 + ) の手前まで
+      `3dd`                  3回 + 削除 + 1行 (操作キー2回で1行が範囲になる)
+      `3j`                   3回 + 下へ移動 (移動だけでも回数を付けられる)
+
+    `v` / `V` / `<C-v>` で選んでから操作キーを押してもよい
+
+      `Vjd`                  2行を選んで削除
+      `<C-v>jjI#<Esc>`       縦3行の同じ位置に # を一括入力
+  END
+  call ShowBuffer('VimCheatSheet', l:content, {'close_keys': ['<Space>', '<ESC>']})
+endfunction
+
+" コマンドの割り当て
+nnoremap <Space> :call ShowCheatSheet()<CR>
